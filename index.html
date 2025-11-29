@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Film Projesi Panel Sistemi</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Top Bar -->
+    <header class="topbar">
+        <div class="topbar-left">
+            <h1 class="logo">🎬 Film Projesi Panel Sistemi</h1>
+        </div>
+        <div class="topbar-right">
+            <div class="role-selector" id="roleSelector">
+                <span class="role-label">Aktif Rol:</span>
+                <span class="role-name" id="currentRole">Muzaffer Topaklı</span>
+                <span class="role-arrow">▼</span>
+                <div class="role-dropdown" id="roleDropdown">
+                    <div class="role-option" data-role="buhara">Buhara Hanım</div>
+                    <div class="role-option" data-role="ugur">Uğur Bey</div>
+                    <div class="role-option" data-role="senarist">Senarist</div>
+                    <div class="role-option" data-role="hakan">Hakan Bey</div>
+                    <div class="role-option" data-role="miray">Miray</div>
+                    <div class="role-option" data-role="kurgu">Kurgu Ekibi</div>
+                    <div class="role-option" data-role="muzaffer">Muzaffer Topaklı</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+        <nav class="nav-menu">
+            <a href="#dashboard" class="nav-item active" data-section="dashboard">
+                <span class="nav-icon">📊</span>
+                <span class="nav-text">Dashboard</span>
+            </a>
+            <a href="#hikaye" class="nav-item" data-section="hikaye">
+                <span class="nav-icon">📖</span>
+                <span class="nav-text">Hikâye Anlatım Alanı</span>
+            </a>
+            <a href="#kaynaklar" class="nav-item" data-section="kaynaklar">
+                <span class="nav-icon">📁</span>
+                <span class="nav-text">Kaynaklar</span>
+            </a>
+            <a href="#senaryo" class="nav-item" data-section="senaryo">
+                <span class="nav-icon">📝</span>
+                <span class="nav-text">Senaryo</span>
+            </a>
+            <a href="#revize" class="nav-item" data-section="revize">
+                <span class="nav-icon">🔄</span>
+                <span class="nav-text">Revize Talepleri</span>
+            </a>
+            <a href="#gorseller" class="nav-item" data-section="gorseller">
+                <span class="nav-icon">🎨</span>
+                <span class="nav-text">Yapay Zekâ Görselleri</span>
+            </a>
+            <a href="#videolar" class="nav-item" data-section="videolar">
+                <span class="nav-icon">🎥</span>
+                <span class="nav-text">Yapay Zekâ Videoları</span>
+            </a>
+            <a href="#kurgu" class="nav-item" data-section="kurgu">
+                <span class="nav-icon">✂️</span>
+                <span class="nav-text">Kurgu Ekibi</span>
+            </a>
+            <a href="#gecmis" class="nav-item" data-section="gecmis">
+                <span class="nav-icon">📋</span>
+                <span class="nav-text">İşlem Geçmişi</span>
+            </a>
+            <a href="#ayarlar" class="nav-item" data-section="ayarlar">
+                <span class="nav-icon">⚙️</span>
+                <span class="nav-text">Ayarlar</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        <!-- Warning Banner (Sakıncalı İçerik Uyarısı) -->
+        <div class="warning-banner" id="warningBanner" style="display: none;">
+            <span class="warning-icon">⚠️</span>
+            <span class="warning-text">Sakıncalı içerik tespit edildi. İlgili sahneler gözden geçirilmeli.</span>
+            <button class="warning-close" onclick="closeWarning()">✕</button>
+        </div>
+
+        <!-- MODÜL 9 - Muzaffer Topaklı Yönetim Paneli (Dashboard) -->
+        <section id="dashboard" class="content-section active" data-roles="muzaffer">
+            <h2 class="section-title">Yönetim Paneli - Muzaffer Topaklı</h2>
+            
+            <!-- Metrik Kartları -->
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-icon">📖</div>
+                    <div class="metric-value">24</div>
+                    <div class="metric-label">Toplam Hikâye</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon">📝</div>
+                    <div class="metric-value">18</div>
+                    <div class="metric-label">Toplam Senaryo Versiyonu</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon">🔄</div>
+                    <div class="metric-value">5</div>
+                    <div class="metric-label">Aktif Revizeler</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon">⏳</div>
+                    <div class="metric-value">7</div>
+                    <div class="metric-label">Bekleyen Onaylar</div>
+                </div>
+            </div>
+
+            <!-- İş Akışı Timeline -->
+            <div class="card">
+                <h3 class="card-title">İş Akışı</h3>
+                <div class="workflow-timeline">
+                    <div class="workflow-step">
+                        <div class="workflow-icon">📖</div>
+                        <div class="workflow-label">Hikâye</div>
+                    </div>
+                    <div class="workflow-arrow">→</div>
+                    <div class="workflow-step">
+                        <div class="workflow-icon">📝</div>
+                        <div class="workflow-label">Senaryo</div>
+                    </div>
+                    <div class="workflow-arrow">→</div>
+                    <div class="workflow-step">
+                        <div class="workflow-icon">🎨</div>
+                        <div class="workflow-label">Görsel</div>
+                    </div>
+                    <div class="workflow-arrow">→</div>
+                    <div class="workflow-step">
+                        <div class="workflow-icon">🎥</div>
+                        <div class="workflow-label">Video</div>
+                    </div>
+                    <div class="workflow-arrow">→</div>
+                    <div class="workflow-step">
+                        <div class="workflow-icon">✂️</div>
+                        <div class="workflow-label">Kurgu</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sistem Günlüğü -->
+            <div class="card">
+                <h3 class="card-title">Sistem Günlüğü</h3>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Kullanıcı</th>
+                                <th>Rol</th>
+                                <th>İşlem</th>
+                                <th>Tarih-Saat</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Miray</td>
+                                <td><span class="badge badge-purple">Yapay Zekâ</span></td>
+                                <td>Sahne 12 için görsel oluşturdu</td>
+                                <td>29.11.2025 14:35</td>
+                            </tr>
+                            <tr>
+                                <td>Hakan Bey</td>
+                                <td><span class="badge badge-blue">Onay Yetkilisi</span></td>
+                                <td>Senaryo V3'ü onayladı</td>
+                                <td>29.11.2025 13:20</td>
+                            </tr>
+                            <tr>
+                                <td>Senarist</td>
+                                <td><span class="badge badge-orange">Senarist</span></td>
+                                <td>Hikâye "Kayıp Mektup" için senaryo oluşturdu</td>
+                                <td>29.11.2025 11:45</td>
+                            </tr>
+                            <tr>
+                                <td>Buhara Hanım</td>
+                                <td><span class="badge badge-green">Hikâye Ekleyen</span></td>
+                                <td>Yeni hikâye ekledi: "Zamanın Ötesi"</td>
+                                <td>29.11.2025 09:15</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Revize Talebi Formu -->
+            <div class="card">
+                <h3 class="card-title">Revize Talebi Gönder</h3>
+                <form class="form" id="revizeForm">
+                    <div class="form-group">
+                        <label for="revizeHedef">Hedef Kişi</label>
+                        <select id="revizeHedef" class="form-control">
+                            <option value="">Seçiniz...</option>
+                            <option value="hakan">Hakan Bey</option>
+                            <option value="miray">Miray</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="revizeAciklama">Açıklama</label>
+                        <textarea id="revizeAciklama" class="form-control" rows="4" placeholder="Revize talebinizi detaylı olarak açıklayın..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Revize Talebi Gönder</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- MODÜL 1 - Hikâye Anlatım Alanı -->
+        <section id="hikaye" class="content-section" data-roles="buhara,ugur,senarist,muzaffer">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Hikâye Anlatım Alanı</h2>
+                    <p class="section-description">Buhara Hanım ve Uğur Bey, senaryolaştırılacak hikâyeleri buraya ekler.</p>
+                </div>
+                <button class="btn btn-primary" onclick="openModal('hikayeModal')">+ Yeni Hikâye</button>
+            </div>
+
+            <div class="card">
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Hikâye Başlığı</th>
+                                <th>Ekleyen Kişi</th>
+                                <th>Oluşturma Tarihi</th>
+                                <th>Durum</th>
+                                <th>İşlemler</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Kayıp Mektup</td>
+                                <td>Buhara Hanım</td>
+                                <td>25.11.2025</td>
+                                <td><span class="badge badge-success">Senariste Aktarıldı</span></td>
+                                <td>
+                                    <button class="btn-icon" title="Detay">👁️</button>
+                                    <button class="btn-icon" title="Düzenle">✏️</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Zamanın Ötesi</td>
+                                <td>Uğur Bey</td>
+                                <td>27.11.2025</td>
+                                <td><span class="badge badge-warning">Taslak</span></td>
+                                <td>
+                                    <button class="btn-icon" title="Detay">👁️</button>
+                                    <button class="btn-icon" title="Düzenle">✏️</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Sessiz Tanık</td>
+                                <td>Buhara Hanım</td>
+                                <td>28.11.2025</td>
+                                <td><span class="badge badge-success">Senariste Aktarıldı</span></td>
+                                <td>
+                                    <button class="btn-icon" title="Detay">👁️</button>
+                                    <button class="btn-icon" title="Düzenle">✏️</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- MODÜL 2 - Kaynak Ekleme Alanı -->
+        <section id="kaynaklar" class="content-section" data-roles="buhara,ugur,muzaffer">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Kaynak Ekleme Alanı</h2>
+                    <p class="section-description">PDF, HABER, FOTOĞRAF, LİNK</p>
+                </div>
+                <button class="btn btn-primary" onclick="openModal('kaynakModal')">📁 Dosya Yükle</button>
+            </div>
+
+            <div class="card">
+                <div class="resources-grid">
+                    <div class="resource-card">
+                        <div class="resource-icon">📄</div>
+                        <div class="resource-name">Senaryo_Taslak_v1.pdf</div>
+                        <div class="resource-meta">
+                            <span class="resource-type">PDF</span>
+                            <span class="resource-date">25.11.2025</span>
+                        </div>
+                        <div class="resource-author">Buhara Hanım</div>
+                    </div>
+                    <div class="resource-card">
+                        <div class="resource-icon">🖼️</div>
+                        <div class="resource-name">Referans_Görsel_01.jpg</div>
+                        <div class="resource-meta">
+                            <span class="resource-type">Fotoğraf</span>
+                            <span class="resource-date">26.11.2025</span>
+                        </div>
+                        <div class="resource-author">Uğur Bey</div>
+                    </div>
+                    <div class="resource-card">
+                        <div class="resource-icon">🔗</div>
+                        <div class="resource-name">Haber: Tarihi Olaylar</div>
+                        <div class="resource-meta">
+                            <span class="resource-type">Link</span>
+                            <span class="resource-date">27.11.2025</span>
+                        </div>
+                        <div class="resource-author">Buhara Hanım</div>
+                    </div>
+                    <div class="resource-card">
+                        <div class="resource-icon">🎬</div>
+                        <div class="resource-name">Örnek_Sahne.mp4</div>
+                        <div class="resource-meta">
+                            <span class="resource-type">Video</span>
+                            <span class="resource-date">28.11.2025</span>
+                        </div>
+                        <div class="resource-author">Uğur Bey</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MODÜL 3 - Senaryo Modülü -->
+        <section id="senaryo" class="content-section" data-roles="senarist,hakan,muzaffer">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Senaryo</h2>
+                    <p class="section-description">Senarist hikâyeleri senaryo parçalarına dönüştürür.</p>
+                </div>
+                <button class="btn btn-primary" onclick="openModal('senaryoModal')">+ Yeni Senaryo</button>
+            </div>
+
+            <div class="card">
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Senaryo Adı</th>
+                                <th>Bağlı Hikâye</th>
+                                <th>Versiyon</th>
+                                <th>Durum</th>
+                                <th>Güncelleme Tarihi</th>
+                                <th>İşlemler</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Kayıp Mektup - Senaryo</td>
+                                <td>Kayıp Mektup</td>
+                                <td>
+                                    <div class="version-timeline">
+                                        <span class="version-badge">V1</span>
+                                        <span class="version-badge">V2</span>
+                                        <span class="version-badge active">V3</span>
+                                    </div>
+                                </td>
+                                <td><span class="badge badge-success">✔️ Onaylandı</span></td>
+                                <td>28.11.2025</td>
+                                <td>
+                                    <button class="btn btn-sm" onclick="alert('Detay gösteriliyor...')">Detay Göster</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Sessiz Tanık - Senaryo</td>
+                                <td>Sessiz Tanık</td>
+                                <td>
+                                    <div class="version-timeline">
+                                        <span class="version-badge">V1</span>
+                                        <span class="version-badge active">V2</span>
+                                    </div>
+                                </td>
+                                <td><span class="badge badge-info">🔄 Revize</span></td>
+                                <td>29.11.2025</td>
+                                <td>
+                                    <button class="btn btn-sm" onclick="alert('Detay gösteriliyor...')">Detay Göster</button>
+                                    <button class="btn btn-sm btn-warning" onclick="alert('Revize isteniyor...')">Revize İste</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Zamanın Ötesi - Senaryo</td>
+                                <td>Zamanın Ötesi</td>
+                                <td>
+                                    <div class="version-timeline">
+                                        <span class="version-badge active">V1</span>
+                                    </div>
+                                </td>
+                                <td><span class="badge badge-danger">❌ Reddedildi</span></td>
+                                <td>27.11.2025</td>
+                                <td>
+                                    <button class="btn btn-sm" onclick="alert('Detay gösteriliyor...')">Detay Göster</button>
+                                    <button class="btn btn-sm btn-primary" onclick="alert('Onaya gönderiliyor...')">Onaya Gönder</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- MODÜL 4 - Revize Talep Alanı -->
+        <section id="revize" class="content-section" data-roles="senarist,hakan,muzaffer">
+            <h2 class="section-title">Revize Talepleri</h2>
+
+            <div class="card">
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>İlgili Senaryo</th>
+                                <th>Talebi Yapan</th>
+                                <th>Tarih</th>
+                                <th>Durum</th>
+                                <th>İşlemler</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Sessiz Tanık - Senaryo V2</td>
+                                <td>Hakan Bey</td>
+                                <td>29.11.2025</td>
+                                <td><span class="badge badge-warning">Çalışılıyor</span></td>
+                                <td>
+                                    <button class="btn btn-sm" onclick="openModal('revizeDetayModal')">Detay</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Kayıp Mektup - Senaryo V2</td>
+                                <td>Muzaffer Topaklı</td>
+                                <td>27.11.2025</td>
+                                <td><span class="badge badge-success">Tamamlandı</span></td>
+                                <td>
+                                    <button class="btn btn-sm" onclick="openModal('revizeDetayModal')">Detay</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Zamanın Ötesi - Senaryo V1</td>
+                                <td>Hakan Bey</td>
+                                <td>26.11.2025</td>
+                                <td><span class="badge badge-danger">Açık</span></td>
+                                <td>
+                                    <button class="btn btn-sm" onclick="openModal('revizeDetayModal')">Detay</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- MODÜL 5 - Yapay Zekâ Görselleri Oluşturma -->
+        <section id="gorseller" class="content-section" data-roles="miray,hakan,muzaffer">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Yapay Zekâ Görüntülerinin Oluşturulması</h2>
+                    <p class="section-description">Miray, senaryo sahneleri için yapay zekâ görselleri oluşturur.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Sahne No</th>
+                                <th>Açıklama</th>
+                                <th>Senaryo Versiyonu</th>
+                                <th>Görsel Durumu</th>
+                                <th>İşlemler</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Sahne 01</td>
+                                <td>Karanlık sokakta yürüyen adam</td>
+                                <td>Kayıp Mektup V3</td>
+                                <td><span class="badge badge-success">Onaylandı</span></td>
+                                <td>
+                                    <button class="btn btn-sm" onclick="alert('Görsel önizleniyor...')">Önizle</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Sahne 05</td>
+                                <td>Eski bir evin kapısı</td>
+                                <td>Kayıp Mektup V3</td>
+                                <td><span class="badge badge-warning">Taslak</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-primary" onclick="alert('Versiyon oluşturuluyor...')">Versiyon Oluştur</button>
+                                </td>
+                            </tr>
+                            <tr class="warning-row">
+                                <td>Sahne 12 <span class="pulse-warning">⚠️ Uyarı</span></td>
+                                <td>Şiddet içeren sahne</td>
+                                <td>Sessiz Tanık V2</td>
+                                <td><span class="badge badge-danger">Üretilmedi</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-danger" onclick="alert('Görsel üretiliyor...')">Görsel Üret</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>Sahne 18</td>
+                                <td>Gün batımında deniz manzarası</td>
+                                <td>Zamanın Ötesi V1</td>
+                                <td><span class="badge badge-warning">Taslak</span></td>
+                                <td>
+                                    <button class="btn btn-sm" onclick="alert('Görsel önizleniyor...')">Önizle</button>
+                                    <button class="btn btn-sm btn-primary" onclick="alert('Versiyon oluşturuluyor...')">Versiyon Oluştur</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Görsel Önizleme Kartları -->
+            <div class="card">
+                <h3 class="card-title">Son Oluşturulan Görseller</h3>
+                <div class="image-grid">
+                    <div class="image-card">
+                        <div class="image-placeholder">🖼️</div>
+                        <div class="image-info">
+                            <div class="image-title">Sahne 01 - V2</div>
+                            <div class="image-status"><span class="badge badge-success">Onaylandı</span></div>
+                        </div>
+                    </div>
+                    <div class="image-card">
+                        <div class="image-placeholder">🖼️</div>
+                        <div class="image-info">
+                            <div class="image-title">Sahne 05 - V1</div>
+                            <div class="image-status"><span class="badge badge-warning">Taslak</span></div>
+                        </div>
+                    </div>
+                    <div class="image-card">
+                        <div class="image-placeholder">🖼️</div>
+                        <div class="image-info">
+                            <div class="image-title">Sahne 18 - V1</div>
+                            <div class="image-status"><span class="badge badge-warning">Taslak</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MODÜL 7 - Yapay Zekâ Videolaştırma Alanı -->
+        <section id="videolar" class="content-section" data-roles="miray,hakan,muzaffer">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Yapay Zekâ Videolaştırma</h2>
+                    <p class="section-description">Onaylanan görseller videoya dönüştürülür.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Video Adı</th>
+                                <th>Bağlı Senaryo</th>
+                                <th>Durum</th>
+                                <th>Son Güncelleme</th>
+                                <th>İşlemler</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>🎬 Kayıp Mektup - Sahne 01</td>
+                                <td>Kayıp Mektup V3</td>
+                                <td><span class="badge badge-success">Hazır</span></td>
+                                <td>28.11.2025</td>
+                                <td>
+                                    <button class="btn btn-sm" onclick="alert('Önizleme açılıyor...')">Önizleme</button>
+                                    <button class="btn btn-sm btn-primary" onclick="alert('Hakan Bey\'e gönderiliyor...')">Hakan'a Gönder</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>🎬 Sessiz Tanık - Sahne 03</td>
+                                <td>Sessiz Tanık V2</td>
+                                <td><span class="badge badge-info">Render</span></td>
+                                <td>29.11.2025</td>
+                                <td>
+                                    <button class="btn btn-sm" disabled>Render Ediliyor...</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>🎬 Zamanın Ötesi - Sahne 18</td>
+                                <td>Zamanın Ötesi V1</td>
+                                <td><span class="badge badge-warning">Onayda</span></td>
+                                <td>27.11.2025</td>
+                                <td>
+                                    <button class="btn btn-sm" onclick="alert('Önizleme açılıyor...')">Önizleme</button>
+                                    <button class="btn btn-sm" onclick="alert('Not ekleniyor...')">Not Ekle</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>🎬 Kayıp Mektup - Sahne 05</td>
+                                <td>Kayıp Mektup V3</td>
+                                <td><span class="badge badge-danger">Red</span></td>
+                                <td>26.11.2025</td>
+                                <td>
+                                    <button class="btn btn-sm" onclick="alert('Önizleme açılıyor...')">Önizleme</button>
+                                    <button class="btn btn-sm btn-primary" onclick="alert('Yeniden işleniyor...')">Yeniden İşle</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- MODÜL 8 - Kurgu Ekibi Paneli -->
+        <section id="kurgu" class="content-section" data-roles="kurgu,hakan,muzaffer">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Kurgu Ekibi Paneli</h2>
+                    <p class="section-description">Sadece onaylanmış videolar listelenir.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3 class="card-title">Onaylı Videolar</h3>
+                <div class="video-grid">
+                    <div class="video-card">
+                        <div class="video-thumbnail">
+                            <div class="video-icon">▶️</div>
+                            <div class="video-duration">02:45</div>
+                        </div>
+                        <div class="video-info">
+                            <div class="video-title">Kayıp Mektup - Sahne 01</div>
+                            <div class="video-status"><span class="badge badge-warning">Final Montajda</span></div>
+                        </div>
+                        <button class="btn btn-sm btn-block" onclick="alert('Video açılıyor...')">Montaja Başla</button>
+                    </div>
+                    <div class="video-card">
+                        <div class="video-thumbnail">
+                            <div class="video-icon">▶️</div>
+                            <div class="video-duration">01:58</div>
+                        </div>
+                        <div class="video-info">
+                            <div class="video-title">Sessiz Tanık - Sahne 07</div>
+                            <div class="video-status"><span class="badge badge-success">Yayına Hazır</span></div>
+                        </div>
+                        <button class="btn btn-sm btn-block btn-success" onclick="alert('Video indiriliyor...')">İndir</button>
+                    </div>
+                    <div class="video-card">
+                        <div class="video-thumbnail">
+                            <div class="video-icon">▶️</div>
+                            <div class="video-duration">03:12</div>
+                        </div>
+                        <div class="video-info">
+                            <div class="video-title">Zamanın Ötesi - Sahne 18</div>
+                            <div class="video-status"><span class="badge badge-warning">Final Montajda</span></div>
+                        </div>
+                        <button class="btn btn-sm btn-block" onclick="alert('Video açılıyor...')">Montaja Başla</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- İşlem Geçmişi -->
+        <section id="gecmis" class="content-section" data-roles="buhara,ugur,senarist,hakan,miray,kurgu,muzaffer">
+            <h2 class="section-title">İşlem Geçmişi</h2>
+            <div class="card">
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Tarih-Saat</th>
+                                <th>Kullanıcı</th>
+                                <th>İşlem</th>
+                                <th>Modül</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>29.11.2025 14:35</td>
+                                <td>Miray</td>
+                                <td>Sahne 12 için görsel oluşturdu</td>
+                                <td>Yapay Zekâ Görselleri</td>
+                            </tr>
+                            <tr>
+                                <td>29.11.2025 13:20</td>
+                                <td>Hakan Bey</td>
+                                <td>Senaryo V3'ü onayladı</td>
+                                <td>Senaryo</td>
+                            </tr>
+                            <tr>
+                                <td>29.11.2025 11:45</td>
+                                <td>Senarist</td>
+                                <td>Hikâye "Kayıp Mektup" için senaryo oluşturdu</td>
+                                <td>Senaryo</td>
+                            </tr>
+                            <tr>
+                                <td>29.11.2025 09:15</td>
+                                <td>Buhara Hanım</td>
+                                <td>Yeni hikâye ekledi: "Zamanın Ötesi"</td>
+                                <td>Hikâye Anlatım Alanı</td>
+                            </tr>
+                            <tr>
+                                <td>28.11.2025 16:50</td>
+                                <td>Kurgu Ekibi</td>
+                                <td>Video montajı tamamlandı</td>
+                                <td>Kurgu Ekibi</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ayarlar -->
+        <section id="ayarlar" class="content-section" data-roles="buhara,ugur,senarist,hakan,miray,kurgu,muzaffer">
+            <h2 class="section-title">Ayarlar</h2>
+            <div class="card">
+                <h3 class="card-title">Genel Ayarlar</h3>
+                <form class="form">
+                    <div class="form-group">
+                        <label>Bildirimler</label>
+                        <div class="form-check">
+                            <input type="checkbox" id="notif1" checked>
+                            <label for="notif1">Yeni hikâye eklendiğinde bildir</label>
+                        </div>
+                        <div class="form-check">
+                            <input type="checkbox" id="notif2" checked>
+                            <label for="notif2">Senaryo onaylandığında bildir</label>
+                        </div>
+                        <div class="form-check">
+                            <input type="checkbox" id="notif3">
+                            <label for="notif3">Revize talebi geldiğinde bildir</label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="language">Dil</label>
+                        <select id="language" class="form-control">
+                            <option value="tr" selected>Türkçe</option>
+                            <option value="en">English</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Kaydet</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal: Yeni Hikâye Ekle -->
+    <div id="hikayeModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Yeni Hikâye Ekle</h3>
+                <button class="modal-close" onclick="closeModal('hikayeModal')">✕</button>
+            </div>
+            <div class="modal-body">
+                <form class="form">
+                    <div class="form-group">
+                        <label for="hikayeBaslik">Hikâye Başlığı</label>
+                        <input type="text" id="hikayeBaslik" class="form-control" placeholder="Hikâye başlığını girin">
+                    </div>
+                    <div class="form-group">
+                        <label for="hikayeOzet">Hikâye Özeti</label>
+                        <textarea id="hikayeOzet" class="form-control" rows="4" placeholder="Hikâye özetini yazın..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="hikayeKaynak">Kaynak Seçimi</label>
+                        <select id="hikayeKaynak" class="form-control">
+                            <option value="">Seçiniz...</option>
+                            <option value="pdf">PDF</option>
+                            <option value="haber">Haber</option>
+                            <option value="fotograf">Fotoğraf</option>
+                            <option value="link">Link</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Hikâye Ekle</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Kaynak Yükle -->
+    <div id="kaynakModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Kaynak Yükle</h3>
+                <button class="modal-close" onclick="closeModal('kaynakModal')">✕</button>
+            </div>
+            <div class="modal-body">
+                <form class="form">
+                    <div class="form-group">
+                        <label for="kaynakTur">Kaynak Türü</label>
+                        <select id="kaynakTur" class="form-control">
+                            <option value="">Seçiniz...</option>
+                            <option value="pdf">PDF</option>
+                            <option value="fotograf">Fotoğraf</option>
+                            <option value="video">MP4 Video</option>
+                            <option value="link">Link</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="kaynakDosya">Dosya Seç</label>
+                        <input type="file" id="kaynakDosya" class="form-control">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Yükle</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Yeni Senaryo -->
+    <div id="senaryoModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Yeni Senaryo Oluştur</h3>
+                <button class="modal-close" onclick="closeModal('senaryoModal')">✕</button>
+            </div>
+            <div class="modal-body">
+                <form class="form">
+                    <div class="form-group">
+                        <label for="senaryoAd">Senaryo Adı</label>
+                        <input type="text" id="senaryoAd" class="form-control" placeholder="Senaryo adını girin">
+                    </div>
+                    <div class="form-group">
+                        <label for="senaryoHikaye">Bağlı Hikâye</label>
+                        <select id="senaryoHikaye" class="form-control">
+                            <option value="">Seçiniz...</option>
+                            <option value="1">Kayıp Mektup</option>
+                            <option value="2">Zamanın Ötesi</option>
+                            <option value="3">Sessiz Tanık</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="senaryoIcerik">Senaryo İçeriği</label>
+                        <textarea id="senaryoIcerik" class="form-control" rows="6" placeholder="Senaryo içeriğini yazın..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Senaryo Oluştur</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Revize Detay -->
+    <div id="revizeDetayModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Revize Talebi Detayı</h3>
+                <button class="modal-close" onclick="closeModal('revizeDetayModal')">✕</button>
+            </div>
+            <div class="modal-body">
+                <div class="detail-row">
+                    <strong>İlgili Senaryo:</strong>
+                    <span>Sessiz Tanık - Senaryo V2</span>
+                </div>
+                <div class="detail-row">
+                    <strong>Talebi Yapan:</strong>
+                    <span>Hakan Bey</span>
+                </div>
+                <div class="detail-row">
+                    <strong>Tarih:</strong>
+                    <span>29.11.2025 10:30</span>
+                </div>
+                <div class="detail-row">
+                    <strong>Durum:</strong>
+                    <span class="badge badge-warning">Çalışılıyor</span>
+                </div>
+                <div class="detail-row">
+                    <strong>Açıklama:</strong>
+                    <p>Sahne 3'teki diyaloglar daha doğal olmalı. Karakterin motivasyonu net değil. Lütfen bu kısmı gözden geçirin.</p>
+                </div>
+                <button class="btn btn-success" onclick="closeModal('revizeDetayModal')">Tamam</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="animations.js"></script>
+</body>
+</html>
